@@ -11,7 +11,7 @@ function read(f) {
   if (!fs.existsSync(p)) { err(f, 'ファイルがありません'); return null; }
   try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { err(f, `JSONの書き方が正しくありません（カンマや " の付け忘れなど）: ${e.message}`); return null; }
 }
-const FIELDS = ['id', 'genre', 'level', 'q', 'correct', 'wrong', 'exp', 'tip', 'image', 'src', 'asOf'];
+const FIELDS = ['id', 'genre', 'level', 'q', 'correct', 'wrong', 'only', 'exp', 'tip', 'image', 'src', 'asOf'];
 const BLANK = '【　　】';
 const index = read('companies.json'), images = read('images.json');
 const ids = new Map(), texts = new Map(), usedImg = new Set(); let total = 0;
@@ -39,7 +39,11 @@ if (index && images) {
       const blank = (q.q || '').includes(BLANK);
       if (!blank && /【\s*】/.test(q.q || '')) err(at, `空らんは ${BLANK}（全角スペース2つ）で書いてください`);
       if (blank && q.correct.length !== 1) err(at, '穴埋めの正解は1個にしてください');
-      if (!blank && q.correct.length > 1 && !q.q.includes('すべて') && !q.q.includes('2つ')) warn(at, '一問多答ですが、問題文に「すべて」がありません');
+      if (!blank && q.correct.length > 1) {
+        if (!q.q.includes('すべて')) warn(at, '一問多答ですが、問題文に「すべて」がありません');
+        if (/[2-4２-４二三四]\s*(つ|個|本|大)|両輪/.test(q.q)) warn(at, '一問多答の問題文から、正解の数が分かってしまいそうです');
+      }
+      if ('only' in q && (q.only !== true || q.correct.length < 2)) err(at, 'only は一問多答でだけ使い、true と書いてください');
       n[blank ? '穴埋め' : q.correct.length > 1 ? '一問多答' : '一問一答']++;
       if (texts.has(q.q)) warn(at, `${texts.get(q.q)} と問題文が同じです`); texts.set(q.q, q.id);
       if (q.correct.length === 1) { singles++; if (q.wrong.every(w => w.length < q.correct[0].length)) longest++; if (q.wrong.every(w => w.length * 1.7 + 3 < q.correct[0].length)) warn(at, '正解だけが目立って長く、答えが推測できそうです'); }

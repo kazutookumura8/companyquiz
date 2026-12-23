@@ -212,6 +212,7 @@ h2 { font-size: 16px; font-weight: 700; margin: 26px 0 10px; }
 .judge .res.ok { color: var(--ok); }
 .judge .res.ng { color: var(--ng); }
 .ans { font-weight: 600; margin-bottom: 6px; }
+.many { font-size: 14px; color: var(--sub); margin-bottom: 6px; }
 .tip { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--tip-bg); font-size: 15px; line-height: 1.65; }
 .tip b { display: block; font-size: 13px; }
 .src { margin-top: 12px; font-size: 13px; color: var(--sub); line-height: 1.6; }

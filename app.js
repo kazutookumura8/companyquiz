@@ -130,7 +130,9 @@ function sourceHTML(q) {
   if (!links.length && !q.asOf) return '';
   return `<p class="src">${q.asOf ? `${esc(q.asOf)}時点の情報です。<br>` : ''}${links.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">出典：${esc(s.title)}</a>`).join('<br>')}</p>`;
 }
-const explainHTML = q => `<p class="ans">正解：${q.correct.map(esc).join('、')}</p><p>${esc(q.exp)}</p>${q.tip ? `<div class="tip"><b>面接・ESのヒント</b>${esc(q.tip)}</div>` : ''}${sourceHTML(q)}`;
+// 一問多答は、選択肢の外にも当てはまるものがあるのか（only なし）、これだけなのか（only: true）を伝える
+const howMany = q => q.correct.length < 2 ? '' : `<p class="many">${q.only ? `当てはまるのは、この${q.correct.length}つだけです。` : `選択肢の中で当てはまるのは、この${q.correct.length}つです。`}</p>`;
+const explainHTML = q => `<p class="ans">正解：${q.correct.map(esc).join('、')}</p>${howMany(q)}<p>${esc(q.exp)}</p>${q.tip ? `<div class="tip"><b>面接・ESのヒント</b>${esc(q.tip)}</div>` : ''}${sourceHTML(q)}`;
 const coTag = q => `<small class="note">${esc(deckOf(q.deck).short)}・${esc(genreOf(q.genre).name)}</small><br>`;
 const stateHTML = id => isReview(id) ? '<span class="state ng">要復習</span>' : isDone(id) ? '<span class="state ok">覚えた</span>' : '<span>未回答</span>';
 
@@ -269,14 +271,14 @@ function stepsHTML(s) {   // 30問までは1問ずつの目盛り、それ以上
 function viewQuiz() {
   const s = S.session, it = current();
   if (!s || s.end || !it) return go(s && s.items.length ? '#/result' : '#/');
-  const q = DB.byId.get(it.id), k = deckOf(q.deck), n = q.correct.length;
+  const q = DB.byId.get(it.id), k = deckOf(q.deck);
   it.sel ||= [];
   app.className = `quiz has-dock ${q.kind}`;
   app.innerHTML = `<div class="qtop"><a class="back" href="#/" aria-label="中断してホームへ">${ICON.close}</a>${stepsHTML(s)}<span class="count">${s.i + 1} / ${s.items.length}</span></div>
     <div class="meta" style="--c:${esc(k.color)}"><span class="co">${esc(k.name)}</span><span>${esc(genreOf(q.genre).name)}・${KINDS[q.kind]}・${LEVELS[q.level]}</span>${starBtn(q.id)}</div>
     ${photoHTML(q, it.ok !== null)}
     <h1 class="q" tabindex="-1">${qText(q, it.ok !== null)}</h1>
-    ${q.kind === 'multi' ? `<p class="hint">当てはまるものを<b>${n}つ</b>選んでください。</p>` : ''}
+    ${q.kind === 'multi' ? `<p class="hint">当てはまる数は、問題によって違います。</p>` : ''}
     <div class="choices" role="group" aria-label="選択肢">${it.order.map((c, i) => `<button class="choice" data-c="${c}" ${q.kind === 'multi' ? `aria-pressed="${it.sel.includes(c)}"` : ''}><span class="m" aria-hidden="true">${i + 1}</span><span class="x">${esc(q.all[c])}</span><span class="r"></span></button>`).join('')}</div>
     <div id="judge" role="status" aria-live="polite"></div>
     <div class="dock"><div id="dock"></div></div>`;
@@ -285,9 +287,9 @@ function viewQuiz() {
   if (nm) new Image().src = 'img/' + nm.file;
 }
 function quizDock() {
-  const it = current(), q = DB.byId.get(it.id), n = q.correct.length, left = n - it.sel.length;
+  const it = current(), q = DB.byId.get(it.id), none = !it.sel.length;   // 正解の数は、解説まで見せない
   $('#dock').innerHTML = q.kind === 'multi'
-    ? `<div class="row"><button class="btn" data-act="skip" style="flex:0 1 38%">わからない</button><button class="btn main" data-act="submit" ${left ? 'disabled' : ''}>${left ? `あと${left}つ選ぶ` : '回答する'}</button></div>`
+    ? `<div class="row"><button class="btn" data-act="skip" style="flex:0 1 38%">わからない</button><button class="btn main" data-act="submit" ${none ? 'disabled' : ''}>${none ? '選んでください' : '回答する'}</button></div>`
     : '<button class="btn wide" data-act="skip">わからない</button>';
 }
 function choose(c) {
@@ -295,8 +297,7 @@ function choose(c) {
   const q = DB.byId.get(it.id);
   if (q.kind !== 'multi') { it.sel = [c]; return answer(); }
   if (it.sel.includes(c)) it.sel = it.sel.filter(x => x !== c);
-  else if (it.sel.length < q.correct.length) it.sel.push(c);
-  else return toast(`選べるのは${q.correct.length}つまでです。どれかを外してください。`);
+  else it.sel.push(c);
   save();
   $$('.choice').forEach(b => b.setAttribute('aria-pressed', it.sel.includes(+b.dataset.c)));
   quizDock();
