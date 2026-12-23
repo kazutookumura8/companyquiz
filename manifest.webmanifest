@@ -1,0 +1,17 @@
+{
+  "name": "企業研究クイズ",
+  "short_name": "企業クイズ",
+  "description": "会社のことを4択クイズで覚える、就活のための企業研究アプリ",
+  "lang": "ja",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1823",
+  "theme_color": "#0b1823",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

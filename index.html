@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>企業研究クイズ</title>
+  <meta name="description" content="会社のことを4択クイズで覚える、就活のための企業研究アプリ">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#eef2f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d151d" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="企業クイズ">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app"><p class="boot">読み込んでいます…</p></main>
+  <nav id="tabs" aria-label="メニュー" hidden>
+    <a href="#/">ホーム</a>
+    <a href="#/custom">カスタム</a>
+    <a href="#/list">問題一覧</a>
+    <a href="#/stats">成績</a>
+  </nav>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="dlg"></dialog>
+  <noscript>このアプリを使うには、ブラウザの JavaScript を有効にしてください。</noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

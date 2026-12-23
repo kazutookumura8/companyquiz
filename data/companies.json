@@ -1,0 +1,20 @@
+{
+  "genres": [
+    { "id": "profile", "name": "会社概要", "desc": "設立・本社・規模・グループ会社" },
+    { "id": "philosophy", "name": "経営理念", "desc": "理念・使命・スローガン" },
+    { "id": "business", "name": "事業・ブランド", "desc": "何で稼いでいるか、どんなブランドがあるか" },
+    { "id": "ir", "name": "IR・業績", "desc": "売上・利益・セグメント・財務指標" },
+    { "id": "history", "name": "企業史", "desc": "ターニングポイントになった出来事" },
+    { "id": "town", "name": "街づくり", "desc": "手がけた街や施設（写真つき）" },
+    { "id": "strategy", "name": "経営戦略", "desc": "長期計画・目標・これから目指す姿" },
+    { "id": "esg", "name": "サステナビリティ", "desc": "環境・社会への取り組み" },
+    { "id": "career", "name": "採用・仕事", "desc": "求める人物像・仕事の中身" },
+    { "id": "industry", "name": "業界・用語", "desc": "不動産業界の基礎知識" },
+    { "id": "compare", "name": "2社比較", "desc": "三井と三菱の違いを整理" }
+  ],
+  "decks": [
+    { "id": "mitsui-fudosan", "name": "三井不動産", "short": "三井", "file": "mitsui-fudosan.json", "color": "#0a6590" },
+    { "id": "mitsubishi-estate", "name": "三菱地所", "short": "三菱", "file": "mitsubishi-estate.json", "color": "#9b2c3f" },
+    { "id": "common", "name": "業界・2社比較", "short": "業界", "file": "common.json", "color": "#5a4b9a" }
+  ]
+}
